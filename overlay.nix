@@ -28,6 +28,9 @@ let
   xlibre-xf86-input-evdev = final.callPackage
     ./pkgs/by-name/xl/xlibre-xf86-input-evdev/package.nix
     { inherit xlibre-xserver; };
+  xlibre-xf86-input-wacom = final.callPackage
+    ./pkgs/by-name/xl/xlibre-xf86-input-wacom/package.nix
+    { inherit xlibre-xserver; };
 in
 {
   inherit xlibre-xserver;
@@ -45,6 +48,7 @@ in
   xf86-video-vmware = xlibre-xf86-video-vmware;
   xf86-input-libinput = xlibre-xf86-input-libinput;
   xf86-input-evdev = xlibre-xf86-input-evdev;
+  xf86-input-wacom = xlibre-xf86-input-wacom;
 
   inherit
     xlibre-xf86-video-amdgpu
@@ -56,5 +60,6 @@ in
     xlibre-xf86-video-vmware
     xlibre-xf86-input-libinput
     xlibre-xf86-input-evdev
+    xlibre-xf86-input-wacom
     ;
 }

@@ -27,6 +27,7 @@ xf86-video-vmware
 
 xf86-input-evdev
 xf86-input-libinput
+xf86-input-wacom
 ```
 
 The standard attributes redirected by the overlay are:
@@ -42,16 +43,26 @@ xf86-video-qxl
 xf86-video-vmware
 xf86-input-libinput
 xf86-input-evdev
+xf86-input-wacom
 ```
 
 `modesetting` is built into the XLibre server. It uses the kernel DRM/KMS
 driver and Mesa rather than a separate `xf86-video-modesetting` package.
 `libinput` is the primary input driver; `evdev` remains available as a
-legacy fallback.
+legacy fallback, and `wacom` is provided for tablet/digitizer compatibility.
 
 The package set is intentionally curated instead of including every historical
 X.Org video driver. Drivers will be added gradually when they provide useful
 coverage, can be built against XLibre, and fit the project's scope.
+
+Compatibility and legacy drivers currently include:
+
+- `xf86-video-ati` for older Radeon hardware;
+- `xf86-video-fbdev` as a generic framebuffer fallback;
+- `xf86-input-evdev` as a legacy input fallback.
+
+`xf86-input-wacom` is an optional specialized driver, not a replacement for
+`libinput`. It provides Wacom-specific X11 features for tablets and pens.
 
 The virtual-machine drivers have specific uses:
 
