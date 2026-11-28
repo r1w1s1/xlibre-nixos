@@ -32,7 +32,6 @@
   libxdmcp,
   libxext,
   libxfixes,
-  libxfont_1,
   libxfont_2,
   libxkbfile,
   libxshmfence,
@@ -70,7 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://github.com/X11Libre/xserver/archive/refs/tags/xlibre-xserver-${finalAttrs.version}.tar.gz";
     hash = "sha256-NvUTOQt3fWgF2b17THLTdrGqoBBJ3H2KN8u9ieuGLsM=";
   };
-
 
   strictDeps = true;
 
@@ -123,7 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
     libGLU
     libunwind
     libxext
-    libxfont_1
     libxfont_2
     libxshmfence
     pixman

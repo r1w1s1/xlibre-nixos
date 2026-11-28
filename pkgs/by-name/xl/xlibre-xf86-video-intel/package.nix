@@ -82,7 +82,10 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "XLibre driver for Intel graphics";
     homepage = "https://github.com/X11Libre/xf86-video-intel";
-    license = with lib.licenses; [ mit hpndSellVariant ];
+    license = with lib.licenses; [
+      mit
+      hpndSellVariant
+    ];
     platforms = lib.platforms.linux;
   };
 })

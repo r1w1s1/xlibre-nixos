@@ -51,7 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "XLibre driver for ATI and Radeon graphics";
     homepage = "https://github.com/X11Libre/xf86-video-ati";
-    license = with lib.licenses; [ mit x11 hpndSellVariant ];
+    license = with lib.licenses; [
+      mit
+      x11
+      hpndSellVariant
+    ];
     platforms = lib.platforms.unix;
   };
 })

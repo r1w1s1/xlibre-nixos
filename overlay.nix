@@ -1,36 +1,36 @@
 final: prev:
 let
   xlibre-xserver = final.callPackage ./pkgs/by-name/xl/xlibre-xserver/package.nix { };
-  xlibre-xf86-video-amdgpu = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-video-amdgpu/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-video-nouveau = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-video-nouveau/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-video-fbdev = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-video-fbdev/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-video-intel = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-video-intel/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-video-ati = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-video-ati/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-video-qxl = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-video-qxl/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-video-vmware = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-video-vmware/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-input-libinput = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-input-libinput/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-input-evdev = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-input-evdev/package.nix
-    { inherit xlibre-xserver; };
-  xlibre-xf86-input-wacom = final.callPackage
-    ./pkgs/by-name/xl/xlibre-xf86-input-wacom/package.nix
-    { inherit xlibre-xserver; };
+  xlibre-xf86-video-amdgpu =
+    final.callPackage ./pkgs/by-name/xl/xlibre-xf86-video-amdgpu/package.nix
+      { inherit xlibre-xserver; };
+  xlibre-xf86-video-nouveau =
+    final.callPackage ./pkgs/by-name/xl/xlibre-xf86-video-nouveau/package.nix
+      { inherit xlibre-xserver; };
+  xlibre-xf86-video-fbdev = final.callPackage ./pkgs/by-name/xl/xlibre-xf86-video-fbdev/package.nix {
+    inherit xlibre-xserver;
+  };
+  xlibre-xf86-video-intel = final.callPackage ./pkgs/by-name/xl/xlibre-xf86-video-intel/package.nix {
+    inherit xlibre-xserver;
+  };
+  xlibre-xf86-video-ati = final.callPackage ./pkgs/by-name/xl/xlibre-xf86-video-ati/package.nix {
+    inherit xlibre-xserver;
+  };
+  xlibre-xf86-video-qxl = final.callPackage ./pkgs/by-name/xl/xlibre-xf86-video-qxl/package.nix {
+    inherit xlibre-xserver;
+  };
+  xlibre-xf86-video-vmware =
+    final.callPackage ./pkgs/by-name/xl/xlibre-xf86-video-vmware/package.nix
+      { inherit xlibre-xserver; };
+  xlibre-xf86-input-libinput =
+    final.callPackage ./pkgs/by-name/xl/xlibre-xf86-input-libinput/package.nix
+      { inherit xlibre-xserver; };
+  xlibre-xf86-input-evdev = final.callPackage ./pkgs/by-name/xl/xlibre-xf86-input-evdev/package.nix {
+    inherit xlibre-xserver;
+  };
+  xlibre-xf86-input-wacom = final.callPackage ./pkgs/by-name/xl/xlibre-xf86-input-wacom/package.nix {
+    inherit xlibre-xserver;
+  };
 in
 {
   inherit xlibre-xserver;
@@ -39,6 +39,12 @@ in
   # them here keeps the module and all existing services.xserver options
   # unchanged while making this configuration use XLibre.
   xorg-server = xlibre-xserver;
+
+  # Keep Xvfb based on the original Xorg server.
+  xvfb = prev.xvfb.override {
+    xorg-server = prev.xorg-server;
+  };
+
   xf86-video-amdgpu = xlibre-xf86-video-amdgpu;
   xf86-video-nouveau = xlibre-xf86-video-nouveau;
   xf86-video-fbdev = xlibre-xf86-video-fbdev;

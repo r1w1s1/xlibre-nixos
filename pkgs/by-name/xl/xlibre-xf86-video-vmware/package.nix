@@ -52,7 +52,10 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "XLibre driver for VMware virtual GPUs";
     homepage = "https://github.com/X11Libre/xf86-video-vmware";
-    license = with lib.licenses; [ x11 mit ];
+    license = with lib.licenses; [
+      x11
+      mit
+    ];
     platforms = lib.intersectLists lib.platforms.linux lib.platforms.x86;
   };
 })
