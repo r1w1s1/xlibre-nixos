@@ -83,6 +83,13 @@ nixpkgs.overlays = [
 No local NixOS module is required. Removing the overlay restores the normal
 X.Org package set. NixOS generations keep the transition reversible.
 
+## Development
+
+For a pinned development shell, local source builds, GDB, sanitizers, and
+isolated upstream regression tests, see [Developing XLibre](docs/development.md).
+The development environment is separate from the deployment overlay and does
+not change the running system.
+
 ## Validation
 
 Validate the system configuration without activating it:
@@ -123,4 +130,6 @@ grep -Ei 'XLibre|modesetting|libinput|evdev' \
 pkgs/by-name/xl/xlibre-xserver/
 pkgs/by-name/xl/xlibre-xf86-*/
 overlay.nix
+shell.nix
+docs/development.md
 ```
