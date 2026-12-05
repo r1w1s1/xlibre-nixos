@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
   # necessary, these can be moved out of lockstep in order to merge updates
   # quickly.
-  version = "25.2.3";
+  version = "25.2.4-rc2";
 
   outputs = [
     "out"
@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://github.com/X11Libre/xserver/archive/refs/tags/xlibre-xserver-${finalAttrs.version}.tar.gz";
-    hash = "sha256-NvUTOQt3fWgF2b17THLTdrGqoBBJ3H2KN8u9ieuGLsM=";
+    hash = "sha256-83ecjpRtrFdAOf96EKbdPtNHAAvkyT5WxyLqYp4UxSE=";
   };
 
   strictDeps = true;
