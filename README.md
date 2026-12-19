@@ -5,7 +5,7 @@ XLibre packaging for NixOS, following the structure and conventions of
 
 ![XLibre running on NixOS](assets/xlibre-nixos.png)
 
-The project targets NixOS unstable and the XLibre 25.2.3 release. The overlay
+The project targets NixOS unstable and the XLibre 25.2.4 release. The overlay
 replaces the X.Org package attributes consumed by the standard NixOS X server
 module. This keeps the normal `services.xserver` interface intact while
 allowing a system configuration to use XLibre without a local NixOS module.
