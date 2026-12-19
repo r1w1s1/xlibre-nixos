@@ -11,7 +11,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xlibre-xf86-input-libinput";
-  version = "25.0.2-rc2";
+  version = "25.0.2";
 
   outputs = [
     "out"
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "X11Libre";
     repo = "xf86-input-libinput";
     tag = "xlibre-xf86-input-libinput-${finalAttrs.version}";
-    hash = "sha256-86wDrURySV1nw2PZaZZhZSKZEVg16ng1HumlyOdYNxo=";
+    hash = "sha256-dmPfJKGIRybDuRRspB0e0D/W3tEaHJYC5RIVouKBr+I=";
   };
 
   strictDeps = true;

@@ -14,13 +14,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xf86-video-amdgpu";
-  version = "25.1.2";
+  version = "25.1.3";
 
   src = fetchFromGitHub {
     owner = "X11Libre";
     repo = "xf86-video-amdgpu";
     tag = "xlibre-xf86-video-amdgpu-${finalAttrs.version}";
-    hash = "sha256-/12/ANaXVUVZoPLDNJDzUrO4pnE309tyDTXGWoC0qr8=";
+    hash = "sha256-lCnCdTiePDiPSpAG9MA8aHRajc+iNndcc5bOZ9LYwDM=";
   };
 
   hardeningDisable = [ "bindnow" ];
